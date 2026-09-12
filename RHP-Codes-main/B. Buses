@@ -1,0 +1,81 @@
+import java.util.*;
+
+public class Main {
+
+    static class Bus {
+        long lt, rt;
+        double time;
+
+        Bus(long lt, long rt, double time) {
+            this.lt = lt;
+            this.rt = rt;
+            this.time = time;
+        }
+    }
+
+    static void solve() {
+        Scanner sc = new Scanner(System.in);
+
+        int B = sc.nextInt();
+        int P = sc.nextInt();
+        long L = sc.nextLong();
+        long bspeed = sc.nextLong();
+        long pspeed = sc.nextLong();
+
+        Bus[] buses = new Bus[B];
+
+        for (int i = 0; i < B; i++) {
+            long lt = sc.nextLong();
+            long rt = sc.nextLong();
+
+            double time =
+                    (double) (rt - lt) / bspeed +
+                    (double) (L - rt) / pspeed;
+
+            buses[i] = new Bus(lt, rt, time);
+        }
+
+        Arrays.sort(buses, (a, b) -> {
+            if (a.lt != b.lt) {
+                return Long.compare(a.lt, b.lt);
+            }
+            return Double.compare(a.time, b.time);
+        });
+
+        for (int i = 0; i < B - 1; i++) {
+            buses[i + 1].time =
+                    Math.min(buses[i + 1].time, buses[i].time);
+        }
+
+        for (int i = 0; i < P; i++) {
+            long pos = sc.nextLong();
+
+            double ans = (double) (L - pos) / pspeed;
+
+            int lo = 0;
+            int hi = B - 1;
+            int best = -1;
+
+            while (lo <= hi) {
+                int mid = (lo + hi) / 2;
+
+                if (buses[mid].lt <= pos) {
+                    best = mid;
+                    lo = mid + 1;
+                } else {
+                    hi = mid - 1;
+                }
+            }
+
+            if (best != -1) {
+                ans = Math.min(ans, buses[best].time);
+            }
+
+            System.out.printf("%.10f%n", ans);
+        }
+    }
+
+    public static void main(String[] args) {
+        solve();
+    }
+}
