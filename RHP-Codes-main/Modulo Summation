@@ -1,0 +1,24 @@
+import java.util.*;
+
+public class Main {
+    static Scanner sc = new Scanner(System.in);
+    public static void solve() {
+        int n = sc.nextInt();
+        long ans = 0;
+        for( int i = 0 ; i < n ; i++ )
+        {
+            int num = sc.nextInt();
+            ans+= num;
+        }
+        System.out.print( ans - n);
+    }
+
+    public static void main(String[] args) {
+//        if (!sc.hasNextInt()) return;
+//        int t = sc.hasNextInt() ? sc.nextInt() : 1;
+        int t = 1;
+        while (t-- > 0) {
+            solve();
+        }
+    }
+}
