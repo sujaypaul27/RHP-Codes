@@ -1,0 +1,50 @@
+import java.util.*;
+
+public class Main {
+    static Scanner sc = new Scanner (System.in);
+    static class Pair{
+        int rt , lt ;
+        Pair( int rt , int lt )
+        {
+            this.rt = rt ;
+            this.lt = lt;
+        }
+    }
+    static void solve()
+    {
+        int n = sc.nextInt();
+        int q = sc.nextInt();
+        Pair[] arr = new Pair[q];
+        for( int i = 0 ; i < q ; i++)
+        {
+            int lt = sc.nextInt();
+            int rt = sc.nextInt();
+            arr[ i ] = new Pair ( rt , lt);
+        }
+        Arrays.sort(arr ,( a , b) ->{
+            if(a.rt != b.rt) return Integer.compare(a.rt,b.rt);
+            return Integer.compare(a.lt , b.lt);
+        });
+        int count = 0 ;
+        int rtmost = 0;
+        for( Pair p : arr)
+        {
+            if( p.lt >= rtmost)
+            {
+                count++;
+                rtmost = p.rt ;
+            }
+        }
+        System.out.println(count);
+    }
+
+
+    public static void main(String[] args) {
+//        if (!sc.hasNextInt()) return;
+//        int t = sc.hasNextInt() ? sc.nextInt() : 1;
+        int t = 1;
+        while (t-- > 0) {
+            solve();
+        }
+    }
+}
