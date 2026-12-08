@@ -1,0 +1,59 @@
+package org.example;
+import java.util.*;
+//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
+// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+public class Main {
+    public static int [][] diff ={
+            {0,1}  ,{ 0 , -1 }, { -1 , 0 } ,{ 1 , 0} , { 1, 1 } , { -1 , -1 }, { -1 , 1},{ 1 , -1}
+    };
+    public static void main(String[]args) {
+        Scanner sc = new Scanner(System.in);
+        int R =sc.nextInt();
+        int C =sc.nextInt();
+        sc.nextLine();
+        Queue < int[] > q = new LinkedList <> ();
+        boolean [][] vis = new boolean[R][C];
+        char[][]  grid = new char [R][C];
+        for( int row = 0 ; row < R ; row ++)
+        {
+            String  ip = sc.nextLine().replaceAll(" " , "");
+            System.out.print(ip );
+            for( int col = 0 ; col < C ; col++)
+            {
+                char curr = ip.charAt(col);
+
+                    grid[row][ col ] = curr;
+
+                if(curr == 'R')
+                {
+                    q.offer(new int[] { row , col , 0 });
+                    vis[row][ col ] = true;
+                }
+            }
+        }
+
+        while( ! q.isEmpty())
+        {
+            int[] val = q.poll();
+            int row = val [0];
+            int col = val[1];
+            int step = val[2];
+            if( grid[row][col] == 'C')
+            {
+                System.out.print(step + 1);
+                return ;
+            }
+            for( int i = 0 ; i < 8 ; i++)
+            {
+                int ar = val[0] +diff[ i ][ 0 ];
+                int ac = val[1] +diff[ i ][ 1 ];
+                if( ar >= 0 && ar < R && ac >= 0 && ac < C && !vis[ar][ac] && grid[ar][ac] != '#')
+                {
+                    q.offer( new int[] {ar , ac , step + 1});
+                    vis[ar][ac] = true;
+                }
+            }
+        }
+        System.out.println(-1);
+    }
+}
