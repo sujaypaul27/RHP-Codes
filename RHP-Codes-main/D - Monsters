@@ -1,0 +1,47 @@
+import java.util.*;
+public class Main {
+    public static void main (String[] args)
+    {
+        Scanner sc = new Scanner (System.in);
+        int n =sc.nextInt();
+       List<long[]> list = new ArrayList<>();
+       for( int i = 0 ; i < n ; i++)
+       {
+           long l = sc.nextLong();
+           long p = sc.nextLong();
+           list.add( new long[]{ l , p});
+       }
+
+       int maxlevel = 1;
+       long[] dp = new long[6000 + 1];
+       Arrays.fill(dp , Long.MAX_VALUE);
+       dp [ 0 ] = 0;
+       dp [ 1 ] = 0;
+
+       for( int m = 0 ; m < n -1 ; m++ )
+       {
+           long []val = list.get( m );
+           long ml = val[ 0 ];
+           long mp = val[ 1];
+           if ( ml >maxlevel )
+           {
+               continue;
+           }
+           for( int level = maxlevel ; level >= ml ; level -- )
+           {
+               long  curr = dp[level] + mp;
+               dp[ level + 1] = Math.min( dp[level + 1] , curr );
+           }
+           maxlevel ++;
+       }
+       long[] val2 = list.get( n - 1);
+       long lstlev = val2[0];
+       long lstpnt = val2[1];
+       if( maxlevel >= lstlev)
+       {
+           System.out.println(dp[(int)lstlev] + lstpnt);
+       }else{
+           System.out.println(-1);
+       }
+    }
+}
