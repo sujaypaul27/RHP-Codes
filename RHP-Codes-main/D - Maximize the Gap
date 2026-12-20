@@ -1,0 +1,63 @@
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        long n = sc.nextLong();
+        long k = sc.nextLong();
+        List < long[]> list = new ArrayList<>();
+        for( int i = 0 ; i < n ; i++)
+        {
+            long lt = sc.nextLong();
+            long rt = sc.nextLong();
+            list .add( new long[] { lt , rt});
+        }
+        Collections.sort( list ,(a,b) ->{
+            return Long.compare(a[1] , b[1]);
+        });
+//        for(int[] val : list)
+//        {
+//            System.out.println(val[0] +" "+ val[ 1 ]);
+//            //System.out.println();
+//        }
+        long left = 0;
+        //long a  = sc.nextInt();
+        long right = ( long )Math.pow(10 , 10);
+        //int ans = 0;
+        while (left + 1 < right)
+        {
+            long mid = left + ( right - left ) / 2;
+//            System.out.println (mid +" m");
+            long till = list.get(0)[1] + mid ;
+//            System.out.println (till+" t");
+            long cnt = 1;
+            for( int i = 0 ; i < n ; i++)
+            {
+                if( list.get(i)[0] >= till)
+                {
+//                    System.out.println (list.get(i)[0]);
+                    cnt++;
+                    till = list.get(i)[1] + mid;
+//                    System.out.println (till+" t");
+//                    System.out.println (cnt+" cnt");
+                }
+            }
+            if( cnt >= k)
+            {
+                left  = mid ;
+//                ans += cnt;
+            }else{
+                right = mid   ;
+            }
+        }
+        if( left == 0 )
+        {
+            //System.out.println (right + " "  + left);
+            System.out.print(-1);
+        }else
+        {
+            System.out.println( left);
+//            System.out.println( ans);
+        }
+    }
+}
